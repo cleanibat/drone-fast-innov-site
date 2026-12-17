@@ -12,7 +12,7 @@
 
   d.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { d.body.classList.remove('menu-open'); }); });
   // En-tête : plus opaque après le haut de page
-  var onScroll = function () { d.body.classList.toggle('scrolled', window.scrollY > 40); };
+  var onScroll = function () { d.body.classList.toggle('scrolled', window.scrollY > 10); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Apparition au défilement
@@ -24,19 +24,11 @@
 
   // Avant / après : onglets
   d.querySelectorAll('[data-bav]').forEach(function (b) {
-    var tabs = b.querySelectorAll('.bav-tab'), slides = b.querySelectorAll('.bav-slide');
+    var tabs = b.querySelectorAll('.ba-tab'), slides = b.querySelectorAll('.ba');
     tabs.forEach(function (t, k) { t.addEventListener('click', function () {
       tabs.forEach(function (x, j) { x.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
       slides.forEach(function (x, j) { x.classList.toggle('on', j === k); });
     }); });
-  });
-  // Avis : défilement par boutons
-  d.querySelectorAll('.avis-w').forEach(function (w) {
-    var car = w.querySelector('.car'); if (!car) return;
-    var step = function (dir) { var c = car.querySelector('.rev'); car.scrollBy({ left: dir * (c ? c.offsetWidth + 20 : 300), behavior: 'smooth' }); };
-    var p = w.querySelector('.prev'), n = w.querySelector('.next');
-    if (p) p.addEventListener('click', function () { step(-1); });
-    if (n) n.addEventListener('click', function () { step(1); });
   });
   // Vidéo : pas de lecture automatique si l'utilisateur limite les animations
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
