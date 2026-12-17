@@ -57,7 +57,7 @@ def icon(px, pad=True):
     d = ImageDraw.Draw(im)
     if pad:
         im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * .22), fill=NAVY)
+        d.rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * .16), fill=NAVY)
     c = S / 2; k = S * .2  # demi-écart entre rotors
     w = int(S * .055)
     for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
