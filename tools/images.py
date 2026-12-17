@@ -20,6 +20,7 @@ CROP = {
     'toiture-lichens': (.25, .11, .93, .91),
     'cheminee': (.09, .06, .73, .92),
     'vue-aerienne-toiture': (.08, .12, .73, .92),
+    'gouttiere-echelle': (0, .08, 1, 1),
 }
 
 sizes = {}
@@ -47,8 +48,8 @@ og = ImageOps.exif_transpose(Image.open(os.path.join(SRC, 'drone-faitage.png')))
 og = ImageOps.fit(og, (1200, 630), Image.LANCZOS, centering=(.5, .45))
 og.save(os.path.join(OUT, 'og-drone-fast-innov.jpg'), 'JPEG', quality=84, optimize=True)
 
-# Icônes : quadricoptère orange sur fond nuit (même dessin que le logo SVG du site)
-NAVY, ORANGE = (10, 22, 38, 255), (255, 106, 26, 255)
+# Icônes : quadricoptère blanc sur le rouge de l'utilitaire (même dessin que le logo SVG du site)
+NAVY, ORANGE = (217, 38, 28, 255), (255, 255, 255, 255)
 def icon(px, pad=True):
     s = 4  # suréchantillonnage
     S = px * s

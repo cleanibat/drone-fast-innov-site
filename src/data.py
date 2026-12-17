@@ -42,15 +42,12 @@ ZONE_MAIN = ['Seurre', 'Beaune', 'Dijon', 'Chalon-sur-Saône', 'Dole', 'Louhans'
 ZONE_MORE = ['Saint-Jean-de-Losne', 'Nuits-Saint-Georges', 'Auxonne', 'Verdun-sur-le-Doubs', 'Chagny', 'Pierre-de-Bresse', 'Brazey-en-Plaine', 'Genlis']
 ZONE_ALL = ZONE_MAIN + ZONE_MORE
 
-# --------------------------------------------------------------------------- matériel (faits tirés du pré-audit et des appels)
-MATERIEL = [
-    # (clé icône, chiffre, unité, nom, quand on l'utilise)
-    ('pole', '15', 'm', 'Perche télescopique', 'Depuis le sol, sans marcher sur les tuiles. Elle porte la brosse, le grattoir ou les buses de traitement. Sur la plupart des maisons, c’est elle qui fait le travail.'),
-    ('drone', '18', 'bar', 'Drone pulvérisateur', 'Pour les grandes toitures, les bâtiments agricoles et les toits qu’on ne peut pas atteindre autrement. Il applique le traitement sans que personne ne monte sur le toit.'),
-    ('lift', '5,5', 'm', 'Nacelle', 'Pour travailler au plus près des pignons, des façades et des gouttières, en sécurité.'),
-    ('brush', '3', 'brosses', 'Brosse motorisée', 'Montée au bout de la perche, elle décolle mousses et lichens. Brosse souple, dure ou métallique selon le support.'),
-    ('gutter', '7,2', 'm', 'Aspirateur à gouttières', 'Vide les gouttières depuis le sol. Une caméra au bout du tube permet de contrôler le résultat.'),
-    ('drop', '17', 'L/min', 'Nettoyeur et eau pure', 'Pour les sols, les murets et les rinçages, et une eau sans calcaire pour les panneaux solaires et les fenêtres de toit.'),
+# --------------------------------------------------------------------------- comment on atteint le toit (sans fiche technique : une phrase utile par outil)
+ACCES = [
+    ('pole', 'Depuis le sol, à la perche', 'Sur la plupart des maisons, c’est la perche qui fait le travail : brosse, grattage ou traitement, sans marcher sur vos tuiles.'),
+    ('drone', 'Au drone', 'Pour les grandes toitures, les bâtiments agricoles et les toits qu’on ne peut pas atteindre autrement.'),
+    ('lift', 'À la nacelle', 'Pour travailler au plus près des pignons, des façades et des gouttières.'),
+    ('drop', 'Au sol', 'Murs, murets, terrasses et allées : brosse, nettoyeur et traitement adapté au support.'),
 ]
 
 # Méthodes de nettoyage de toiture (demande d'Aymeric : méthodes séparées, avec ou sans hydrofuge)
@@ -100,7 +97,7 @@ AVIS = [
 
 # --------------------------------------------------------------------------- avant / après (vraies paires de Jérôme)
 AVANT_APRES = [
-    ('pignon-avant', 'pignon-apres', 'Pignon de maison', 'Coulures et salissures retirées, enduit rénové'),
+    ('facade-avant', 'facade-apres', 'Façade et pignon', 'Coulures rouges et salissures retirées, enduit rendu à sa couleur'),
     ('mur-avant', 'mur-apres', 'Mur de clôture', 'Mur noirci par le temps, rendu à sa couleur'),
     ('toiture-solaire-avant', 'toiture-solaire-apres', 'Toiture et panneaux solaires', 'Tuiles et panneaux nettoyés'),
     ('tuiles-avant', 'tuiles-apres', 'Toiture en tuiles mécaniques', 'Mousse épaisse retirée avant traitement'),
@@ -146,7 +143,7 @@ SERVICES = [
         desc='Nettoyage et traitement de façades, pignons, murs de clôture et bardages en Côte-d’Or, Saône-et-Loire et Jura. Produits adaptés à chaque support, devis gratuit.',
         h1='Nettoyage de façade, <em>de pignon et de mur</em>',
         lead='Coulures, mousses, algues vertes et traces noires : nous redonnons leur couleur à vos façades, pignons, murs de clôture et bardages, avec un produit adapté au support et un rinçage maîtrisé.',
-        photo='mur-pendant', photo2='pignon-apres', alt='Mur de clôture en cours de nettoyage, moitié propre, moitié sale',
+        photo='facade-apres-2', photo2='pignon-apres', alt='Façade de maison nettoyée et traitée',
         items=[
             ('Façades et pignons', 'Enduit, crépi ou pierre : application d’un produit adapté, puis rinçage sans abîmer le support.'),
             ('Murs de clôture et murets', 'Murs noircis par le temps et les algues, du sol au chaperon.'),
@@ -158,7 +155,7 @@ SERVICES = [
             ('Utilisez-vous la haute pression sur le crépi ?', 'Non, pas directement : elle peut arracher l’enduit. Le produit fait le travail, puis nous rinçons à faible pression.'),
             ('Les plantes et les menuiseries sont-elles protégées ?', 'Oui. Les zones sensibles sont protégées ou rincées à l’eau claire, et le chantier est rendu propre.'),
         ],
-        gal=['mur-pendant', 'drone-hangar', 'vue-aerienne-maison', 'vue-aerienne-pavillon'],
+        gal=['mur-pendant', 'camion-chantier', 'facade-apres-2', 'drone-hangar'],
     ),
     dict(
         k='solaire', slug='nettoyage-de-panneaux-solaire-et-de-fenetres-de-toit/', nav='Panneaux solaires', name='Panneaux solaires et fenêtres de toit',
@@ -187,9 +184,9 @@ SERVICES = [
         desc='Nettoyage de gouttières et de chéneaux depuis le sol, avec aspirateur et caméra de contrôle, en Côte-d’Or, Saône-et-Loire et Jura. Devis gratuit.',
         h1='Nettoyage de gouttières, <em>contrôlé à la caméra</em>',
         lead='Feuilles, mousses et boue bouchent les gouttières : l’eau déborde et coule sur la façade. Nous les vidons depuis le sol avec un aspirateur à long tube et vérifions le résultat à la caméra.',
-        photo='vue-aerienne-maison', photo2='cheminee', alt='Maison avec toiture en tuiles vue du ciel',
+        photo='gouttiere-echelle', photo2='cheminee', alt='Nettoyage d’une gouttière de garage',
         items=[
-            ('Aspiration depuis le sol', 'Un tube de plus de 7 m et un flexible permettent de vider les gouttières sans échelle dans la plupart des cas.'),
+            ('Aspiration depuis le sol', 'Un long tube et un flexible permettent de vider les gouttières sans échelle dans la plupart des cas.'),
             ('Contrôle à la caméra', 'Une caméra au bout du tube montre l’intérieur de la gouttière avant et après.'),
             ('Descentes et chéneaux', 'Vérification des descentes d’eau pluviale et des chéneaux.'),
             ('Avec la toiture', 'Utile en fin de nettoyage de toiture, pour évacuer les résidus de mousse.'),
@@ -198,7 +195,7 @@ SERVICES = [
         faq=[
             ('Quand nettoyer ses gouttières ?', 'Au moins une fois par an, de préférence après la chute des feuilles, et après un nettoyage de toiture.'),
         ],
-        gal=['vue-aerienne-pavillon', 'cheminee', 'vue-aerienne-maison', 'toiture-lichens'],
+        gal=['gouttiere-echelle', 'gouttiere-aspirateur', 'vue-aerienne-maison', 'vue-aerienne-pavillon'],
     ),
     dict(
         k='inspection', slug='inspection-de-toiture-par-drone/', nav='Inspection drone', name='Inspection et photos par drone',
@@ -253,7 +250,9 @@ REALISATIONS = [
     ('drone-faitage', 'Traitement au drone', 'Pulvérisation sur une toiture à forte pente'),
     ('mur-pendant', 'Mur de clôture, pendant', 'Le contraste entre la partie traitée et la partie sale'),
     ('drone-hangar', 'Bâtiment agricole', 'Façade et panneaux solaires traités au drone'),
-    ('pignon-apres', 'Pignon nettoyé', 'Coulures retirées sur un enduit clair'),
+    ('facade-apres-2', 'Façade nettoyée', 'Coulures retirées sur un enduit clair'),
+    ('camion-chantier', 'Sur le chantier', 'Façade en cours de nettoyage'),
+    ('gouttiere-aspirateur', 'Gouttières', 'Vidées depuis le sol à l’aspirateur'),
     ('vue-aerienne-pavillon', 'Vue aérienne', 'Photo offerte après le chantier'),
     ('drone-maison', 'Toiture de maison', 'Traitement au drone sans monter sur le toit'),
     ('tuiles-apres', 'Toiture grattée', 'Mousse épaisse retirée avant traitement'),

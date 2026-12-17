@@ -1,4 +1,12 @@
 {
+ "camion-chantier": [
+  1600,
+  1200
+ ],
+ "camion": [
+  1600,
+  991
+ ],
  "cheminee": [
   550,
   563
@@ -30,6 +38,26 @@
  "drone-panneaux": [
   979,
   466
+ ],
+ "facade-apres-2": [
+  1600,
+  1200
+ ],
+ "facade-apres": [
+  1600,
+  1200
+ ],
+ "facade-avant": [
+  1600,
+  1200
+ ],
+ "gouttiere-aspirateur": [
+  1184,
+  1600
+ ],
+ "gouttiere-echelle": [
+  1600,
+  1104
  ],
  "mini-pelle-allee": [
   700,

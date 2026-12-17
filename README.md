@@ -10,7 +10,8 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 - Images : `python3 tools/images.py` (sources dans `sources/`, WebP 480/960/1600, icônes)
 
 ## Parti pris
-- Toiture et façade en premier ; le drone est présenté comme **un outil parmi d’autres** (perche 15 m, nacelle 5,5 m, brosse motorisée, aspirateur à gouttières, eau pure).
+- Toiture et façade en premier ; le drone est présenté comme **un outil parmi d’autres** (perche, nacelle, drone, travail au sol), sans fiche technique du matériel.
+- Design propre à Jérôme (refonte du 17/12) : univers « écran de drone » (viseur, repères, radar de la zone), rouge et blanc de son utilitaire, Archivo + JetBrains Mono, angles nets. Vidéo de chantier du drone en accueil (`assets/video/`).
 - Section « Quatre façons de traiter une toiture » : traitement seul, grattage + traitement, basse pression + traitement, hydrofuge en option ; et « drone : quand oui, quand non ».
 - Uniquement les **vraies photos** de Jérôme reprises de l’ancien site (images IA écartées, cadres orange/bleu retirés). Nouveau logo typographique (quadricoptère + « Drone Fast Innov ») à la place du logo IA.
 - 14 avis Google reproduits mot pour mot (noms abrégés), relevés le 17/12/2026. Écartés : « c’est mon pote » et le texte de Jean-Michel S.
