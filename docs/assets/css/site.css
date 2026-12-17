@@ -216,7 +216,7 @@ p{margin:0 0 1em}
 .step p{margin:0;font-size:.95rem;color:var(--mute)}
 
 /* Zone */
-.zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.zone{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .zone .hd{margin-bottom:24px}
 .towns{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px}
 .towns li{font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
