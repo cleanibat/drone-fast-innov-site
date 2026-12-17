@@ -33,6 +33,32 @@
   // Vidéo : pas de lecture automatique si l'utilisateur limite les animations
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 
+  // Carte de la zone (Leaflet chargé seulement quand la carte approche de l'écran)
+  d.querySelectorAll('[data-zone]').forEach(function (el) {
+    var z = JSON.parse(el.getAttribute('data-zone')), done = false;
+    var load = function () {
+      if (done) return; done = true;
+      var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = z.css; d.head.appendChild(css);
+      var js = d.createElement('script'); js.src = z.js; js.onload = draw; d.head.appendChild(js);
+    };
+    var draw = function () {
+      var L = window.L, map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true }).setView(z.c, 9);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 13,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+      var circle = L.circle(z.c, { radius: z.r, color: '#d9261c', weight: 2, dashArray: '6 6', fillColor: '#d9261c', fillOpacity: 0.08 }).addTo(map);
+      z.t.forEach(function (t) {
+        L.circleMarker([t[1], t[2]], { radius: t[3] ? 5 : 3.5, color: '#fff', weight: 2, fillColor: '#111827', fillOpacity: 1 }).addTo(map)
+          .bindTooltip(t[0], { permanent: !!t[3], direction: 'right', offset: [6, 0], className: 'town' + (t[3] ? ' main' : '') });
+      });
+      L.circleMarker(z.c, { radius: 9, color: '#fff', weight: 3, fillColor: '#d9261c', fillOpacity: 1 }).addTo(map)
+        .bindTooltip('Base · ' + z.base, { permanent: true, direction: 'right', offset: [12, 0], className: 'base' });
+      map.fitBounds(circle.getBounds(), { padding: [10, 10] });
+      window.addEventListener('resize', function () { map.fitBounds(circle.getBounds(), { padding: [10, 10] }); });
+    };
+    if ('IntersectionObserver' in window) {
+      var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }); o.observe(el);
+    } else load();
+  });
   // Formulaire en étapes (sans JS : tout s'affiche et s'envoie normalement)
   var ERREURS = {
     formulaire: 'Il manque votre nom ou un numéro de téléphone valide.',

@@ -290,14 +290,20 @@ def faq_section(items):
 <div class="faq">{rows}</div>
 <div class="faq-cta rv"><span>Une autre question ? Appelez-nous directement.</span><a class="btn btn-dark btn-sm" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div></section>"""
 
-MAP_SRC = 'https://maps.google.com/maps?q=Seurre&ll=46.99,5.10&z=9&t=m&hl=fr&output=embed'
+def zone_map():
+    data = {'c': list(GEO), 'r': ZONE_RADIUS_KM * 1000, 'base': CITY, 'css': u('assets/vendor/leaflet.css'), 'js': u('assets/vendor/leaflet.js'),
+            't': [[n, la, lo, n in ZONE_MAIN] for n, (la, lo) in ZONE_GEO.items()]}
+    towns = ', '.join(ZONE_ALL)
+    return (f'<div class="zone-wrap rv"><div class="zone-map" data-zone=\'{E(json.dumps(data, ensure_ascii=False))}\' role="img" aria-label="Carte de la zone d’intervention : {ZONE_RADIUS_KM} km autour de {CITY}">'
+            f'<noscript><p class="zone-fallback">Zone d’intervention : {E(towns)}.</p></noscript></div>'
+            f'<p class="zone-legend"><i></i>Zone d’intervention : environ {ZONE_RADIUS_KM} km autour de notre base à {CITY}</p></div>')
 def zone_section(grey=False):
     towns = ''.join(f'<li>{E(t)}</li>' for t in ZONE_ALL)
     return f"""<section class="sec{' sec-g' if grey else ''}"><div class="wrap zone">
 <div>{intro('Zone d’intervention', 'Autour de Seurre, <em>dans un rayon de 50 à 60 km</em>', f'Basés à {CITY}, à côté de Seurre, nous intervenons en {ZONE_DEPTS} : de Dijon à Lons-le-Saunier, de Beaune à Dole.')}
 <ul class="towns rv">{towns}</ul>
 <a class="btn btn-red rv" href="#devis">Vérifier pour ma commune {I['arrow']}</a></div>
-<div class="zone-map rv"><iframe src="{MAP_SRC}" title="Carte du secteur d’intervention autour de Seurre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>"""
+{zone_map()}</div></section>"""
 
 # ------------------------------------------------------------------ formulaire
 def form_card(source, preset=None, title='Votre devis gratuit', sub='Gratuit et sans engagement. Nous vous rappelons dans la journée.'):
@@ -472,6 +478,7 @@ def build_privacy():
 <h2>Base légale</h2><p>Le traitement repose sur votre demande de devis et sur les mesures précontractuelles nécessaires à son établissement.</p>
 <h2>Destinataires</h2><p>Les informations sont destinées à {BRAND} et aux prestataires techniques nécessaires au fonctionnement du site (hébergeur, messagerie). Elles ne sont jamais vendues.</p>
 <h2>Durée de conservation</h2><p>Les données des demandes sans suite sont conservées au plus trois ans après le dernier contact.</p>
+<h2>Carte</h2><p>La carte de notre zone d’intervention utilise le fond de carte d’OpenStreetMap, chargé depuis ses serveurs lorsque vous l’affichez.</p>
 <h2>Mesure d’audience et publicité</h2><p>Le site peut utiliser des outils de Google (Google Tag Manager, Google Ads) et de Meta pour mesurer l’efficacité de nos annonces, par exemple le nombre de demandes reçues après un clic.</p>
 <h2>Vos droits</h2><p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition. Écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
 <h2>Responsable du traitement</h2><p>{OWNER}, {BRAND}, {LEGAL['siege']}.</p>""")
@@ -545,6 +552,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, 'assets/img'), os.path.join(OUT, 'assets/img'), ignore=shutil.ignore_patterns('sizes.json'))
     shutil.copytree(os.path.join(ROOT, 'assets/fonts'), os.path.join(OUT, 'assets/fonts'))
     shutil.copytree(os.path.join(ROOT, 'assets/video'), os.path.join(OUT, 'assets/video'))
+    shutil.copytree(os.path.join(ROOT, 'assets/vendor'), os.path.join(OUT, 'assets/vendor'))
     os.makedirs(os.path.join(OUT, 'assets/css')); os.makedirs(os.path.join(OUT, 'assets/js'))
     shutil.copy(os.path.join(ROOT, 'src/site.css'), os.path.join(OUT, 'assets/css/site.css'))
     shutil.copy(os.path.join(ROOT, 'src/site.js'), os.path.join(OUT, 'assets/js/site.js'))

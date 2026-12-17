@@ -221,7 +221,17 @@ p{margin:0 0 1em}
 .towns{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px}
 .towns li{font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
 .zone-map{border-radius:8px;overflow:hidden;aspect-ratio:1/.85;background:var(--bg2);box-shadow:var(--sh)}
-.zone-map iframe{width:100%;height:100%;border:0;display:block}
+.zone-map{position:relative;isolation:isolate}
+.zone-map .leaflet-container{width:100%;height:100%;font-family:var(--f);background:#eef0ee}
+.zone-map .leaflet-tile-pane{filter:grayscale(.9) brightness(1.04) contrast(.92)}
+.zone-legend{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:.9rem;font-weight:600;color:var(--ink2)}
+.zone-legend i{width:14px;height:14px;border-radius:50%;background:rgba(217,38,28,.18);border:2px solid var(--red);flex:none}
+.zone-fallback{padding:24px;margin:0}
+.leaflet-tooltip.town{background:none;border:0;box-shadow:none;padding:0 0 0 2px;font-family:var(--f);font-size:12px;font-weight:600;color:var(--ink2);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.leaflet-tooltip.town.main{font-size:13px;font-weight:800;color:var(--ink)}
+.leaflet-tooltip.town::before{display:none}
+.leaflet-tooltip.base{background:var(--red);color:#fff;border:0;border-radius:6px;font-family:var(--f);font-weight:700;font-size:12px;padding:5px 9px;box-shadow:var(--sh)}
+.leaflet-tooltip.base::before{border-right-color:var(--red)}
 
 /* FAQ */
 .faq{max-width:840px;margin:0 auto}
@@ -423,6 +433,7 @@ legend i,.fld label i{font-style:normal;font-weight:400;color:var(--mute);font-s
   .gallery{grid-auto-rows:140px;gap:8px}
   .gallery figcaption{left:6px;right:6px;bottom:6px;padding:7px 9px;font-size:.78rem}
   .gallery figcaption span{display:none}
+  .zone-map{aspect-ratio:1/1.08}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

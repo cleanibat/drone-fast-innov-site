@@ -41,6 +41,14 @@ ZONE_DEPTS = 'Côte-d’Or, Saône-et-Loire et Jura'
 ZONE_MAIN = ['Seurre', 'Beaune', 'Dijon', 'Chalon-sur-Saône', 'Dole', 'Louhans', 'Lons-le-Saunier']
 ZONE_MORE = ['Saint-Jean-de-Losne', 'Nuits-Saint-Georges', 'Auxonne', 'Verdun-sur-le-Doubs', 'Chagny', 'Pierre-de-Bresse', 'Brazey-en-Plaine', 'Genlis']
 ZONE_ALL = ZONE_MAIN + ZONE_MORE
+# Coordonnées des communes pour la carte de la zone (latitude, longitude)
+ZONE_GEO = {
+    'Seurre': (47.0006, 5.1500), 'Beaune': (47.0250, 4.8370), 'Dijon': (47.3220, 5.0410), 'Chalon-sur-Saône': (46.7810, 4.8540),
+    'Dole': (47.0920, 5.4900), 'Louhans': (46.6270, 5.2250), 'Lons-le-Saunier': (46.6750, 5.5550), 'Saint-Jean-de-Losne': (47.1030, 5.2630),
+    'Nuits-Saint-Georges': (47.1370, 4.9490), 'Auxonne': (47.1930, 5.3890), 'Verdun-sur-le-Doubs': (46.8970, 5.0210), 'Chagny': (46.9100, 4.7530),
+    'Pierre-de-Bresse': (46.8830, 5.2580), 'Brazey-en-Plaine': (47.1360, 5.2150), 'Genlis': (47.2410, 5.2240),
+}
+ZONE_RADIUS_KM = 60
 
 # --------------------------------------------------------------------------- comment on atteint le toit (sans fiche technique : une phrase utile par outil)
 ACCES = [
