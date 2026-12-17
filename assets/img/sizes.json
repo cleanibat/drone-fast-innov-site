@@ -1,0 +1,118 @@
+{
+ "cheminee": [
+  550,
+  563
+ ],
+ "cour-gravier": [
+  979,
+  466
+ ],
+ "drone-au-sol": [
+  979,
+  466
+ ],
+ "drone-faitage": [
+  979,
+  466
+ ],
+ "drone-gros-plan": [
+  558,
+  570
+ ],
+ "drone-hangar": [
+  567,
+  538
+ ],
+ "drone-maison": [
+  979,
+  466
+ ],
+ "drone-panneaux": [
+  979,
+  466
+ ],
+ "mini-pelle-allee": [
+  700,
+  933
+ ],
+ "mur-apres": [
+  2400,
+  1800
+ ],
+ "mur-avant": [
+  2400,
+  1800
+ ],
+ "mur-pendant": [
+  2400,
+  1800
+ ],
+ "pignon-apres": [
+  666,
+  500
+ ],
+ "pignon-avant": [
+  666,
+  500
+ ],
+ "terrassement-1": [
+  2400,
+  1800
+ ],
+ "terrassement-2": [
+  2400,
+  1800
+ ],
+ "terrassement-3": [
+  2400,
+  1800
+ ],
+ "terrassement-4": [
+  2400,
+  1800
+ ],
+ "terrassement-5": [
+  2400,
+  1800
+ ],
+ "toiture-lichens": [
+  584,
+  524
+ ],
+ "toiture-solaire-apres": [
+  2048,
+  1002
+ ],
+ "toiture-solaire-avant": [
+  2048,
+  1536
+ ],
+ "tranchee": [
+  700,
+  933
+ ],
+ "tuiles-apres": [
+  1080,
+  1440
+ ],
+ "tuiles-avant": [
+  1800,
+  2400
+ ],
+ "vue-aerienne-maison": [
+  979,
+  466
+ ],
+ "vue-aerienne-pavillon": [
+  567,
+  504
+ ],
+ "vue-aerienne-propriete": [
+  979,
+  466
+ ],
+ "vue-aerienne-toiture": [
+  559,
+  524
+ ]
+}
