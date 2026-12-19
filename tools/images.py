@@ -4,7 +4,7 @@ Sources : vraies photos de chantier de Jérôme, reprises de l'ancien site drone
 Les images générées par IA de l'ancien site ne sont PAS reprises.
 """
 import os, json
-from PIL import Image, ImageOps, ImageDraw
+from PIL import Image, ImageOps
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'sources')
@@ -48,29 +48,5 @@ og = ImageOps.exif_transpose(Image.open(os.path.join(SRC, 'drone-faitage.png')))
 og = ImageOps.fit(og, (1200, 630), Image.LANCZOS, centering=(.5, .45))
 og.save(os.path.join(OUT, 'og-drone-fast-innov.jpg'), 'JPEG', quality=84, optimize=True)
 
-# Icônes : quadricoptère blanc sur fond orange (même dessin que le logo SVG du site)
-NAVY, ORANGE = (234, 88, 12, 255), (255, 255, 255, 255)
-def icon(px, pad=True):
-    s = 4  # suréchantillonnage
-    S = px * s
-    im = Image.new('RGBA', (S, S), NAVY if pad else (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    if pad:
-        im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * .16), fill=NAVY)
-    c = S / 2; k = S * .2  # demi-écart entre rotors
-    w = int(S * .055)
-    for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        d.line((c, c, c + dx * k, c + dy * k), fill=(255, 255, 255, 255), width=w)
-    for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        x, y = c + dx * k, c + dy * k; r = S * .125
-        d.ellipse((x - r, y - r, x + r, y + r), outline=ORANGE, width=int(S * .05))
-    r = S * .085
-    d.rounded_rectangle((c - r, c - r, c + r, c + r), radius=int(r * .45), fill=(255, 255, 255, 255))
-    return im.resize((px, px), Image.LANCZOS)
-
-icon(180).save(os.path.join(OUT, 'icon-180.png'), optimize=True)
-icon(192).save(os.path.join(OUT, 'icon-192.png'), optimize=True)
-icon(512).save(os.path.join(OUT, 'icon-512.png'), optimize=True)
-icon(48).save(os.path.join(ROOT, 'favicon.ico'), sizes=[(48, 48), (32, 32), (16, 16)])
+# Logo, icônes et favicon : voir tools/logo.py
 print(len(sizes), 'photos')

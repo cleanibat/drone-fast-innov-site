@@ -60,11 +60,11 @@ p{margin:0 0 1em}
 /* En-tête */
 .hdr{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 .scrolled .hdr{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(17,24,39,.4)}
-.hdr-in{display:flex;align-items:center;gap:22px;height:74px;max-width:1280px}
+.hdr-in{display:flex;align-items:center;gap:22px;height:82px;max-width:1360px}
 .brand{display:flex;align-items:center;gap:11px;flex:none;color:var(--ink)}
-.brand .mark{width:40px;height:40px;flex:none}
-.brand b{display:block;font-weight:800;font-size:1.06rem;letter-spacing:-.02em;line-height:1.05}
-.brand small{display:block;font-size:.72rem;color:var(--mute);font-weight:500;margin-top:2px}
+.brand .b-emb{width:auto;height:62px;flex:none}
+.brand .b-nom{width:auto;height:18px}
+.brand small{display:block;font-size:.74rem;color:#02245f;font-weight:600;margin-top:6px;line-height:1.2;white-space:nowrap}
 .nav{display:flex;gap:2px;margin:0 auto}
 .nav a{font-weight:600;font-size:.92rem;color:var(--text);padding:9px 12px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
 .nav a:hover{background:var(--bg2);color:var(--ink)}
@@ -344,8 +344,8 @@ legend i,.fld label i{font-style:normal;font-weight:400;color:var(--mute);font-s
 /* Pied de page */
 .ftr{background:var(--ink);color:#9ca3af;padding:72px 0 0;margin-top:0}
 .ftr-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:56px}
-.ftr .brand{color:#fff}
-.ftr .brand small{color:#9ca3af}
+.f-logo{display:inline-block;background:#fff;border-radius:10px;padding:14px 18px}
+.f-logo img{width:250px}
 .ftr-grid>div>p{margin:18px 0 0;font-size:.94rem;max-width:320px}
 .ftr h4{font-size:.95rem;color:#fff;margin-bottom:16px;letter-spacing:-.01em}
 .ftr ul{list-style:none;margin:0;padding:0}
@@ -367,7 +367,7 @@ legend i,.fld label i{font-style:normal;font-weight:400;color:var(--mute);font-s
 @media (max-width:1300px){
   .hdr-tel span{display:none}
 }
-@media (max-width:1180px){
+@media (max-width:1250px){
   .nav{display:none}
   .burger{display:block}
   .hdr-cta{margin-left:auto}
@@ -404,9 +404,11 @@ legend i,.fld label i{font-style:normal;font-weight:400;color:var(--mute);font-s
   .wrap{padding:0 20px}
   .sec{padding:64px 0}
   .hd{margin-bottom:36px}
-  .hdr-in{height:66px;gap:10px}
-  .brand .mark{width:36px;height:36px}
-  .brand b{font-size:.98rem}
+  .hdr-in{height:68px;gap:8px}
+  .brand{gap:8px}
+  .brand .b-emb{height:50px}
+  .brand .b-nom{height:13.5px}
+  .brand small{font-size:.6rem;margin-top:5px}
   .hdr-cta .btn{display:none}
   .mnav{padding-top:86px}
   .hero{min-height:0}
