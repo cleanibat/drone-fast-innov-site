@@ -11,7 +11,7 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 
 ## Parti pris
 - Toiture et façade en premier ; le drone est présenté comme **un outil parmi d’autres** (perche, nacelle, drone, travail au sol), sans fiche technique du matériel.
-- Design (17/12, 3e version) : clair, aéré, arrondi, centré sur ses photos ; rouge de son utilitaire en accent, Plus Jakarta Sans. Hero photo pleine largeur + vidéo du drone, cartes de prestations, carte Google de la zone. Ni gadgets (viseur, radar) ni fiche technique du matériel.
+- Design (17/12, 3e version) : clair, aéré, arrondi, centré sur ses photos ; orange en accent (choix d'Aymeric le 19/12, à la place du rouge de l'utilitaire), Plus Jakarta Sans. Hero photo pleine largeur + vidéo du drone, cartes de prestations, carte Google de la zone. Ni gadgets (viseur, radar) ni fiche technique du matériel.
 - Section « Quatre façons de traiter une toiture » : traitement seul, grattage + traitement, basse pression + traitement, hydrofuge en option ; et « drone : quand oui, quand non ».
 - Uniquement les **vraies photos** de Jérôme reprises de l’ancien site (images IA écartées, cadres orange/bleu retirés). Nouveau logo typographique (quadricoptère + « Drone Fast Innov ») à la place du logo IA.
 - 14 avis Google reproduits mot pour mot (noms abrégés), relevés le 17/12/2026. Écartés : « c’est mon pote » et le texte de Jean-Michel S.

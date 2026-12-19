@@ -45,12 +45,12 @@
       var L = window.L, map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true }).setView(z.c, 9);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 13,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-      var circle = L.circle(z.c, { radius: z.r, color: '#d9261c', weight: 2, dashArray: '6 6', fillColor: '#d9261c', fillOpacity: 0.08 }).addTo(map);
+      var circle = L.circle(z.c, { radius: z.r, color: '#ea580c', weight: 2, dashArray: '6 6', fillColor: '#f97316', fillOpacity: 0.08 }).addTo(map);
       z.t.forEach(function (t) {
         L.circleMarker([t[1], t[2]], { radius: t[3] ? 5 : 3.5, color: '#fff', weight: 2, fillColor: '#111827', fillOpacity: 1 }).addTo(map)
           .bindTooltip(t[0], { permanent: !!t[3], direction: 'right', offset: [6, 0], className: 'town' + (t[3] ? ' main' : '') });
       });
-      L.circleMarker(z.c, { radius: 9, color: '#fff', weight: 3, fillColor: '#d9261c', fillOpacity: 1 }).addTo(map)
+      L.circleMarker(z.c, { radius: 9, color: '#fff', weight: 3, fillColor: '#f97316', fillOpacity: 1 }).addTo(map)
         .bindTooltip('Base · ' + z.base, { permanent: true, direction: 'right', offset: [12, 0], className: 'base' });
       map.fitBounds(circle.getBounds(), { padding: [10, 10] });
       window.addEventListener('resize', function () { map.fitBounds(circle.getBounds(), { padding: [10, 10] }); });

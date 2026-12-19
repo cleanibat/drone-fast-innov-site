@@ -55,7 +55,7 @@ SVC_ICON = {'toiture': 'home', 'facade': 'wall', 'solaire': 'sun', 'gouttieres':
 G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 def stars(n=5): return f'<span class="stars" role="img" aria-label="{n} étoiles sur 5">' + I['star'] * n + '</span>'
 
-LOGO_MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#d9261c"/>'
+LOGO_MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#ea580c"/>'
              '<g fill="none" stroke="#fff" stroke-width="2.6"><path d="M20 20l-8.5-8.5M20 20l8.5-8.5M20 20l-8.5 8.5M20 20l8.5 8.5"/>'
              '<circle cx="11" cy="11" r="5"/><circle cx="29" cy="11" r="5"/><circle cx="11" cy="29" r="5"/><circle cx="29" cy="29" r="5"/></g>'
              '<rect x="16" y="16" width="8" height="8" rx="1.5" fill="#fff"/></svg>')
@@ -149,9 +149,9 @@ def header(current=''):
     mnav += f'<a href="{u("nos-methodes/")}"><span>{I["drone"]}</span>Nos méthodes</a><a href="{u("realisations/")}"><span>{I["camera"]}</span>Réalisations</a>'
     return f"""<body><a class="skip" href="#contenu">Aller au contenu</a>
 <header class="hdr"><div class="wrap hdr-in">{brand_html()}<nav class="nav" aria-label="Menu principal">{nav}</nav>
-<div class="hdr-cta"><a class="hdr-tel" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE}">{I['phone']}<span>{PHONE}</span></a><a class="btn btn-red btn-sm" href="{u('contact/')}">Devis gratuit</a></div>
+<div class="hdr-cta"><a class="hdr-tel" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE}">{I['phone']}<span>{PHONE}</span></a><a class="btn btn-or btn-sm" href="{u('contact/')}">Devis gratuit</a></div>
 <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div></header>
-<nav class="mnav" id="mnav" aria-label="Menu mobile">{mnav}<a class="btn btn-red btn-block" href="{u('contact/')}">Demander un devis gratuit {I['arrow']}</a>
+<nav class="mnav" id="mnav" aria-label="Menu mobile">{mnav}<a class="btn btn-or btn-block" href="{u('contact/')}">Demander un devis gratuit {I['arrow']}</a>
 <p class="mnav-tel"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></p></nav>
 <main id="contenu">"""
 
@@ -199,7 +199,7 @@ def home_hero():
 <a class="pill" href="{GMB_URL}" target="_blank" rel="noopener">{G_LOGO}{stars()}<span>{RATING}/5 · {REVIEW_COUNT} avis Google</span></a>
 <h1>Nettoyage de toiture et de façade, <em>au drone ou à la perche</em></h1>
 <p class="lead">Démoussage, traitement et nettoyage de toitures, façades, murs et panneaux solaires autour de Seurre, Beaune, Dijon, Dole et Chalon-sur-Saône.</p>
-<div class="btns"><a class="btn btn-red" href="#devis">Demander un devis gratuit {I['arrow']}</a><a class="btn btn-glass" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div>
+<div class="btns"><a class="btn btn-or" href="#devis">Demander un devis gratuit {I['arrow']}</a><a class="btn btn-glass" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div>
 <figure class="hero-video">{video()}<figcaption>Traitement de toiture au drone</figcaption></figure></div></section>
 <div class="wrap">{facts()}</div>"""
 
@@ -210,7 +210,7 @@ def page_hero(h1, lead, photo, alt, crumbs=None, ctas=True):
             (f'<a href="{u(p)}">{E(n)}</a>' if k < len(crumbs) - 1 else f'<span aria-current="page">{E(n)}</span>') for k, (n, p) in enumerate(crumbs)) + '</nav>'
     c = ''
     if ctas:
-        c = (f'<div class="btns"><a class="btn btn-red" href="#devis">Demander un devis gratuit {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>'
+        c = (f'<div class="btns"><a class="btn btn-or" href="#devis">Demander un devis gratuit {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>'
              '<ul class="assur">' + ''.join(f'<li>{I["check"]}{E(r)}</li>' for r in REASSURANCE) + '</ul>')
     return f"""<section class="phero"><div class="wrap phero-in">
 <div>{cr}<h1>{h1}</h1><p class="lead">{lead}</p>{c}</div>
@@ -302,7 +302,7 @@ def zone_section(grey=False):
     return f"""<section class="sec{' sec-g' if grey else ''}"><div class="wrap zone">
 <div>{intro('Zone d’intervention', 'Autour de Seurre, <em>dans un rayon de 50 à 60 km</em>', f'Basés à {CITY}, à côté de Seurre, nous intervenons en {ZONE_DEPTS} : de Dijon à Lons-le-Saunier, de Beaune à Dole.')}
 <ul class="towns rv">{towns}</ul>
-<a class="btn btn-red rv" href="#devis">Vérifier pour ma commune {I['arrow']}</a></div>
+<a class="btn btn-or rv" href="#devis">Vérifier pour ma commune {I['arrow']}</a></div>
 {zone_map()}</div></section>"""
 
 # ------------------------------------------------------------------ formulaire
@@ -322,7 +322,7 @@ def form_card(source, preset=None, title='Votre devis gratuit', sub='Gratuit et 
   <fieldset><legend>Que faut-il nettoyer ? <i>(plusieurs choix possibles)</i></legend><div class="opts" data-need-one>{projets}</div></fieldset>
   <fieldset><legend>Type de bien</legend><div class="opts opts-4">{biens}</div></fieldset>
   <p class="f-err">Choisissez au moins une prestation.</p>
-  <div class="f-nav"><button class="btn btn-red" type="button" data-next>Continuer {I['arrow']}</button></div>
+  <div class="f-nav"><button class="btn btn-or" type="button" data-next>Continuer {I['arrow']}</button></div>
  </div>
  <div class="f-step">
   <div class="row"><div class="fld"><label for="f-commune">Commune</label><input id="f-commune" name="Commune" required autocomplete="address-level2" placeholder="Ex. Seurre, Beaune, Dole"></div>
@@ -330,14 +330,14 @@ def form_card(source, preset=None, title='Votre devis gratuit', sub='Gratuit et 
   <div class="fld"><label for="f-msg">Quelques mots sur votre besoin <i>(facultatif)</i></label><textarea id="f-msg" name="Message" placeholder="Ex. toiture en tuiles mécaniques couverte de mousse, maison de plain-pied…"></textarea></div>
   <div class="fld"><label for="f-photos">Photos <i>(facultatif, elles nous aident à préparer la visite)</i></label><input id="f-photos" type="file" name="photos[]" accept="image/*" multiple></div>
   <p class="f-err">Indiquez la commune.</p>
-  <div class="f-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-red" type="button" data-next>Continuer {I['arrow']}</button></div>
+  <div class="f-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-or" type="button" data-next>Continuer {I['arrow']}</button></div>
  </div>
  <div class="f-step">
   <div class="fld"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="Nom" required autocomplete="name"></div>
   <div class="row"><div class="fld"><label for="f-tel">Téléphone</label><input id="f-tel" name="Téléphone" type="tel" required autocomplete="tel" pattern="[0-9 +.\\(\\)\\-]{{10,}}" placeholder="06 12 34 56 78"></div>
   <div class="fld"><label for="f-mail">E-mail <i>(facultatif)</i></label><input id="f-mail" name="Email" type="email" autocomplete="email"></div></div>
   <p class="f-err">Indiquez votre nom et un numéro de téléphone valide.</p>
-  <div class="f-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-red" type="submit">Recevoir mon devis</button></div>
+  <div class="f-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-or" type="submit">Recevoir mon devis</button></div>
   <p class="consent">Vos informations servent uniquement à traiter votre demande. <a href="{u('confidentialite/')}">Confidentialité</a></p>
  </div>
  <p class="f-or">Plus simple ? Appelez le <a href="tel:{PHONE_INTL}">{PHONE}</a></p>
@@ -487,13 +487,13 @@ def build_merci():
     body = f"""<section class="page-top"><div class="wrap merci"><div class="ico">{I['check']}</div>
 <h1>Merci, votre demande est <em>bien envoyée</em></h1>
 <p>Nous vous rappelons dans la journée pour organiser la visite. Si c’est urgent, appelez-nous directement.</p>
-<div class="btns"><a class="btn btn-red" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a class="btn btn-line" href="{u()}">Retour au site</a></div>
+<div class="btns"><a class="btn btn-or" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a class="btn btn-line" href="{u()}">Retour au site</a></div>
 </div></section>"""
     write('merci/', head('Demande envoyée | Drone Fast Innov', 'Votre demande de devis a bien été envoyée.', 'merci/', index=False) + header() + body + footer(), sitemap=False)
 
 def build_404():
     body = f"""<section class="page-top"><div class="wrap merci"><h1>Page <em>introuvable</em></h1><p>Cette page n’existe pas ou a été déplacée.</p>
-<div class="btns"><a class="btn btn-red" href="{u()}">Retour à l’accueil</a><a class="btn btn-line" href="{u('contact/')}">Demander un devis</a></div></div></section>"""
+<div class="btns"><a class="btn btn-or" href="{u()}">Retour à l’accueil</a><a class="btn btn-line" href="{u('contact/')}">Demander un devis</a></div></div></section>"""
     write('404.html', head('Page introuvable | Drone Fast Innov', 'Page introuvable.', '404.html', index=False) + header() + body + footer(), sitemap=False)
 
 # ------------------------------------------------------------------ fichiers techniques

@@ -48,8 +48,8 @@ og = ImageOps.exif_transpose(Image.open(os.path.join(SRC, 'drone-faitage.png')))
 og = ImageOps.fit(og, (1200, 630), Image.LANCZOS, centering=(.5, .45))
 og.save(os.path.join(OUT, 'og-drone-fast-innov.jpg'), 'JPEG', quality=84, optimize=True)
 
-# Icônes : quadricoptère blanc sur le rouge de l'utilitaire (même dessin que le logo SVG du site)
-NAVY, ORANGE = (217, 38, 28, 255), (255, 255, 255, 255)
+# Icônes : quadricoptère blanc sur fond orange (même dessin que le logo SVG du site)
+NAVY, ORANGE = (234, 88, 12, 255), (255, 255, 255, 255)
 def icon(px, pad=True):
     s = 4  # suréchantillonnage
     S = px * s
